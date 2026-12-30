@@ -54,7 +54,7 @@
     },
     {
       "source": "/pages/danh-may-nhap-lieu.html",
-      "destination": "/dich-vu#danh-may",
+      "destination": "/dich-vu",
       "permanent": true
     },
     {
