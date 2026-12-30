@@ -15,6 +15,7 @@
     domain: "https://www.dichthuatsohoa.com"
   };
 
+  // Built-in English fallbacks so existing config.js works without requiring edits
   const enDefaults = {
     brandName: cfg.brandNameEn || "Digitization Translation",
     brandSub: cfg.brandSubEn || "TRUSTED SINCE 2007 · HCMC",
@@ -56,18 +57,32 @@
   const currentYear = new Date().getFullYear();
   const yearsExp = Math.max(17, currentYear - (cfg.foundedYear || 2007));
 
+  // Static bindings (independent of language)
   document.querySelectorAll("[data-phone-link]").forEach(function (el) {
     el.setAttribute("href", zaloHref);
     el.setAttribute("target", "_blank");
     el.setAttribute("rel", "noopener noreferrer");
   });
-  document.querySelectorAll("[data-phone-text]").forEach(function (el) { el.textContent = cfg.phoneDisplay; });
-  document.querySelectorAll("[data-email-text]").forEach(function (el) { el.textContent = cfg.email; });
-  document.querySelectorAll("[data-map-link]").forEach(function (el) { el.setAttribute("href", cfg.mapUrl); });
-  document.querySelectorAll("[data-tax-id]").forEach(function (el) { el.textContent = cfg.taxId; });
-  document.querySelectorAll("[data-years-exp]").forEach(function (el) { el.textContent = yearsExp + "+"; });
-  document.querySelectorAll("[data-current-year]").forEach(function (el) { el.textContent = currentYear; });
+  document.querySelectorAll("[data-phone-text]").forEach(function (el) {
+    el.textContent = cfg.phoneDisplay;
+  });
+  document.querySelectorAll("[data-email-text]").forEach(function (el) {
+    el.textContent = cfg.email;
+  });
+  document.querySelectorAll("[data-map-link]").forEach(function (el) {
+    el.setAttribute("href", cfg.mapUrl);
+  });
+  document.querySelectorAll("[data-tax-id]").forEach(function (el) {
+    el.textContent = cfg.taxId;
+  });
+  document.querySelectorAll("[data-years-exp]").forEach(function (el) {
+    el.textContent = yearsExp + "+";
+  });
+  document.querySelectorAll("[data-current-year]").forEach(function (el) {
+    el.textContent = currentYear;
+  });
 
+  // Sync JSON-LD contact details from config.js
   const ldScript = document.getElementById("ld-local-business");
   if (ldScript) {
     try {
@@ -80,6 +95,7 @@
     } catch (e) {}
   }
 
+  // Mobile Menu Toggle
   const menuBtn = document.getElementById("menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
   if (menuBtn && mobileDrawer) {
@@ -89,6 +105,7 @@
     });
   }
 
+  // Toast helper
   function showToast(msg) {
     let toast = document.getElementById("site-toast");
     if (!toast) {
@@ -103,108 +120,71 @@
     window.__toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
   }
 
-  // 2027 Quick Cost Estimator
-  const calcPair = document.getElementById("calc-pair");
-  const calcSvc = document.getElementById("calc-svc");
-  const calcSvcWrap = document.getElementById("calc-svc-wrap");
-  const calcQty = document.getElementById("calc-qty");
-  const calcQtyLabel = document.getElementById("calc-qty-label");
+  // Price Estimator references
+  const calcLang = document.getElementById("calc-lang");
+  const calcDoc = document.getElementById("calc-doc");
+  const calcPages = document.getElementById("calc-pages");
   const calcSpeed = document.getElementById("calc-speed");
   const calcTotalEl = document.getElementById("calc-total");
   const calcNoteEl = document.getElementById("calc-note");
   const calcZaloBtn = document.getElementById("calc-zalo-btn");
   const calcEmailBtn = document.getElementById("calc-email-btn");
 
-  const RATE_CARD_2027 = {
-    en_vi:          { mode: "page",  min: 60000,  max: 100000, notary: 80000 },
-    jp_zh_vi:       { mode: "page",  min: 120000, max: 120000, notary: 150000 },
-    de_ru_kr_fr_vi: { mode: "page",  min: 140000, max: 140000, notary: 150000 },
-    vi_major:       { mode: "page",  min: 180000, max: 180000, notary: 150000 },
-    es_pt_vi:       { mode: "page",  min: 300000, max: 300000, notary: 350000 },
-    rare_vi:        { mode: "page",  min: 350000, max: 350000, notary: null },
-    pkg_visa:       { mode: "set",   min: 300000, max: 300000, notary: 0 },
-    apostille:      { mode: "stamp", min: 300000, max: 300000, notary: 0 }
+  const PRICE_MATRIX = {
+    en: { id: 50000, civil: 30000, edu: 50000, criminal: 40000, business: 60000, tech: 80000 },
+    zh: { id: 20000, civil: 50000, edu: 80000, criminal: 70000, business: 100000, tech: 130000 },
+    jp_kr: { id: 25000, civil: 60000, edu: 100000, criminal: 80000, business: 120000, tech: 160000 },
+    eu: { id: 25000, civil: 60000, edu: 100000, criminal: 90000, business: 130000, tech: 160000 },
+    other: { id: 35000, civil: 80000, edu: 120000, criminal: 100000, business: 150000, tech: 180000 }
   };
 
   function formatMoney(num) {
-    if (currentLang === "en") return num.toLocaleString("en-US") + " VND";
+    if (currentLang === "en") {
+      return num.toLocaleString("en-US") + " VND";
+    }
     return num.toLocaleString("vi-VN") + "đ";
   }
 
-  function formatRange(minVal, maxVal) {
-    if (minVal === maxVal) return formatMoney(minVal);
-    if (currentLang === "en") {
-      return minVal.toLocaleString("en-US") + "–" + maxVal.toLocaleString("en-US") + " VND";
-    }
-    return minVal.toLocaleString("vi-VN") + "–" + maxVal.toLocaleString("vi-VN") + "đ";
-  }
-
   function getSummaryText() {
-    if (!calcPair || !calcQty || !calcSpeed || !calcTotalEl) return "";
-    const rate = RATE_CARD_2027[calcPair.value] || RATE_CARD_2027.en_vi;
-    const pairText = calcPair.options[calcPair.selectedIndex].text;
+    if (!calcLang || !calcDoc || !calcPages || !calcSpeed || !calcTotalEl) return "";
+    const langText = calcLang.options[calcLang.selectedIndex].text;
+    const docText = calcDoc.options[calcDoc.selectedIndex].text;
     const speedText = calcSpeed.options[calcSpeed.selectedIndex].text;
-    const qty = Math.max(1, parseInt(calcQty.value, 10) || 1);
-    const unitTxt = rate.mode === "set" ? t("calc.unitSets") : (rate.mode === "stamp" ? t("calc.unitStamps") : t("calc.unitPages"));
-    const lines = [
-      t("calc.summaryIntro"),
-      t("calc.summaryPair") + pairText
-    ];
-    if (rate.mode === "page" && calcSvc) {
-      lines.push(t("calc.summarySvc") + calcSvc.options[calcSvc.selectedIndex].text);
-    }
-    lines.push(t("calc.summaryQty") + qty + unitTxt);
-    lines.push(t("calc.summarySpeed") + speedText);
-    lines.push(t("calc.summaryTotal") + calcTotalEl.textContent);
-    return lines.join("\n");
+    const pages = Math.max(1, parseInt(calcPages.value, 10) || 1);
+    const total = calcTotalEl.textContent;
+    return (
+      t("calc.summaryIntro") + "\n" +
+      t("calc.summaryLang") + langText + "\n" +
+      t("calc.summaryDoc") + docText + "\n" +
+      t("calc.summaryPages") + pages + t("calc.summaryPagesUnit") + "\n" +
+      t("calc.summarySpeed") + speedText + "\n" +
+      t("calc.summaryTotal") + total
+    );
   }
 
   function updateEstimate() {
-    if (!calcPair || !calcQty || !calcSpeed || !calcTotalEl) return;
-    const rate = RATE_CARD_2027[calcPair.value] || RATE_CARD_2027.en_vi;
-    const qty = Math.max(1, parseInt(calcQty.value, 10) || 1);
-    const wantNotary = calcSvc ? calcSvc.value === "notary" : true;
-    const sameDay = calcSpeed.value === "sameday";
+    if (!calcLang || !calcDoc || !calcPages || !calcSpeed || !calcTotalEl) return;
+    const lang = calcLang.value;
+    const doc = calcDoc.value;
+    const pages = Math.max(1, parseInt(calcPages.value, 10) || 1);
+    const speedMultiplier = calcSpeed.value === "express" ? 1.5 : 1;
+    const unitPrice = (PRICE_MATRIX[lang] && PRICE_MATRIX[lang][doc]) || 30000;
+    let total = Math.round(unitPrice * pages * speedMultiplier);
 
-    if (calcSvcWrap) {
-      calcSvcWrap.style.display = rate.mode === "page" ? "" : "none";
-    }
-    if (calcQtyLabel) {
-      const lblKey = rate.mode === "set" ? "calc.qtyLabelSets" : (rate.mode === "stamp" ? "calc.qtyLabelStamps" : "calc.qtyLabelPages");
-      calcQtyLabel.setAttribute("data-i18n", lblKey);
-      calcQtyLabel.textContent = t(lblKey);
-    }
-
-    let totalMin = rate.min * qty;
-    let totalMax = rate.max * qty;
-    let noteText = "";
-
-    if (rate.mode === "set") {
-      noteText = t("calc.notePkgIncluded");
-    } else if (rate.mode === "stamp") {
-      noteText = t("calc.noteApostille");
-    } else {
-      noteText = t("calc.noteTrans") + formatRange(rate.min, rate.max) + t("calc.notePerPage");
-      if (wantNotary) {
-        if (rate.notary !== null) {
-          totalMin += rate.notary;
-          totalMax += rate.notary;
-          noteText += t("calc.noteNotary") + formatMoney(rate.notary) + t("calc.notePerSet");
-        } else {
-          noteText += t("calc.noteRareNotary");
-        }
-      }
+    let discountNote = t("calc.unitNotePrefix") + formatMoney(Math.round(unitPrice * speedMultiplier)) + t("calc.unitNoteSuffix");
+    if (pages >= 20) {
+      total = Math.round(total * 0.85);
+      discountNote = t("calc.discount15");
+    } else if (pages >= 10) {
+      total = Math.round(total * 0.9);
+      discountNote = t("calc.discount10");
     }
 
-    if (sameDay) {
-      noteText += t("calc.noteSameDayAdd");
-    }
-
-    calcTotalEl.textContent = formatRange(totalMin, totalMax);
-    if (calcNoteEl) calcNoteEl.textContent = noteText;
+    calcTotalEl.textContent = formatMoney(total);
+    if (calcNoteEl) calcNoteEl.textContent = discountNote;
 
     if (calcEmailBtn) {
-      const subject = t("calc.emailSubjectPrefix") + calcPair.options[calcPair.selectedIndex].text;
+      const subject = t("calc.emailSubjectPrefix") + calcLang.options[calcLang.selectedIndex].text;
       calcEmailBtn.setAttribute(
         "href",
         emailHref + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(getSummaryText())
@@ -213,9 +193,8 @@
     if (calcZaloBtn) calcZaloBtn.setAttribute("href", zaloHref);
   }
 
-  if (calcPair && calcQty && calcSpeed && calcTotalEl) {
-    [calcPair, calcSvc, calcQty, calcSpeed].forEach(function (el) {
-      if (!el) return;
+  if (calcLang && calcDoc && calcPages && calcSpeed && calcTotalEl) {
+    [calcLang, calcDoc, calcPages, calcSpeed].forEach(function (el) {
       el.addEventListener("change", updateEstimate);
       el.addEventListener("input", updateEstimate);
     });
@@ -230,6 +209,7 @@
     }
   }
 
+  // Apply language across the entire document
   function applyLanguage(lang, updateUrl) {
     currentLang = lang === "en" ? "en" : "vi";
     document.documentElement.setAttribute("lang", currentLang);
@@ -239,18 +219,23 @@
     if (updateUrl && window.history && window.history.replaceState) {
       try {
         const url = new URL(window.location.href);
-        if (currentLang === "en") url.searchParams.set("lang", "en");
-        else url.searchParams.delete("lang");
+        if (currentLang === "en") {
+          url.searchParams.set("lang", "en");
+        } else {
+          url.searchParams.delete("lang");
+        }
         window.history.replaceState({}, "", url.toString());
       } catch (e) {}
     }
 
+    // Toggle buttons state
     document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
       const active = btn.getAttribute("data-set-lang") === currentLang;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
 
+    // Meta title & description
     const pageId = document.body.getAttribute("data-page-id");
     const pageMeta = i18n.meta && i18n.meta[pageId] && i18n.meta[pageId][currentLang];
     if (pageMeta) {
@@ -265,14 +250,19 @@
       if (ogLocale) ogLocale.setAttribute("content", currentLang === "en" ? "en_US" : "vi_VN");
     }
 
+    // Plain text replacements
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       const val = t(el.getAttribute("data-i18n"));
       if (val !== "") el.textContent = val;
     });
+
+    // Rich inline HTML replacements
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       const val = t(el.getAttribute("data-i18n-html"));
       if (val !== "") el.innerHTML = val;
     });
+
+    // Attribute replacements
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       const val = t(el.getAttribute("data-i18n-placeholder"));
       if (val !== "") el.setAttribute("placeholder", val);
@@ -286,31 +276,49 @@
       if (val !== "") el.setAttribute("aria-label", val);
     });
 
+    // Localized mailto links
     document.querySelectorAll("[data-email-link]").forEach(function (el) {
-      if (el.id === "calc-email-btn") return;
+      if (el.id === "calc-email-btn") return; // handled by updateEstimate
       const subjectKey = el.getAttribute("data-i18n-email-subject");
       const subject = subjectKey ? t(subjectKey) : el.getAttribute("data-email-subject");
       el.setAttribute("href", subject ? emailHref + "?subject=" + encodeURIComponent(subject) : emailHref);
     });
 
+    // Localized config-backed brand/company/office fields
     const isEn = currentLang === "en";
-    document.querySelectorAll("[data-brand-name]").forEach(function (el) { el.textContent = isEn ? enDefaults.brandName : cfg.brandName; });
-    document.querySelectorAll("[data-brand-sub]").forEach(function (el) { el.textContent = isEn ? enDefaults.brandSub : (cfg.brandSub || "UY TÍN TỪ 2007 · TP.HCM"); });
-    document.querySelectorAll("[data-company-name]").forEach(function (el) { el.textContent = isEn ? enDefaults.companyName : cfg.companyName; });
-    document.querySelectorAll("[data-address]").forEach(function (el) { el.textContent = isEn ? enDefaults.address : cfg.address; });
-    document.querySelectorAll("[data-address-short]").forEach(function (el) { el.textContent = isEn ? enDefaults.addressShort : cfg.addressShort; });
-    document.querySelectorAll("[data-hours]").forEach(function (el) { el.textContent = isEn ? enDefaults.workingHours : cfg.workingHours; });
+    document.querySelectorAll("[data-brand-name]").forEach(function (el) {
+      el.textContent = isEn ? enDefaults.brandName : cfg.brandName;
+    });
+    document.querySelectorAll("[data-brand-sub]").forEach(function (el) {
+      el.textContent = isEn ? enDefaults.brandSub : (cfg.brandSub || "UY TÍN TỪ 2007 · TP.HCM");
+    });
+    document.querySelectorAll("[data-company-name]").forEach(function (el) {
+      el.textContent = isEn ? enDefaults.companyName : cfg.companyName;
+    });
+    document.querySelectorAll("[data-address]").forEach(function (el) {
+      el.textContent = isEn ? enDefaults.address : cfg.address;
+    });
+    document.querySelectorAll("[data-address-short]").forEach(function (el) {
+      el.textContent = isEn ? enDefaults.addressShort : cfg.addressShort;
+    });
+    document.querySelectorAll("[data-hours]").forEach(function (el) {
+      el.textContent = isEn ? enDefaults.workingHours : cfg.workingHours;
+    });
 
     updateEstimate();
   }
 
+  // Bind language toggle buttons
   document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       const target = btn.getAttribute("data-set-lang");
-      if (target !== currentLang) applyLanguage(target, true);
+      if (target !== currentLang) {
+        applyLanguage(target, true);
+      }
     });
   });
 
+  // Search filter (ngon-ngu.html)
   const filterInput = document.getElementById("lang-search");
   if (filterInput) {
     const items = document.querySelectorAll("[data-filter-item]");
@@ -328,5 +336,6 @@
     });
   }
 
+  // Initial render
   applyLanguage(currentLang, false);
 })();
