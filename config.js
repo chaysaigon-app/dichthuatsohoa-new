@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
   email: "sohoavn@gmail.com",
 
   // --- Thông tin văn phòng & pháp nhân (sửa lại nếu thay đổi) ---
-  brandName: "Dịch Thuật Số Hóa",
+  brandName: "Công ty Dịch Thuật Số Hóa",
   brandSub: "DIGITIZATION TECHNOLOGY & TRANSLATION CORP.",
   companyName: "Công ty CP Công nghệ & Dịch thuật Số Hóa",
   taxId: "1100791068",
