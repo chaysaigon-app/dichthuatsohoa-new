@@ -1,13 +1,16 @@
-# Website Dịch Thuật Số Hóa (Bản Tinh Gọn Chuẩn Vercel)
+# Website Dịch Thuật Số Hóa — Bản Song Ngữ VI / EN (Đè hoàn toàn bản cũ)
 
-## 1. Sửa số điện thoại (Zalo) và Email
-Mở file `config.js` ở thư mục gốc và sửa 3 dòng đầu:
-- `phoneDisplay`: Số hiển thị trên web (VD: `"0909.108.890"`)
-- `zaloNumber`: Số Zalo viết liền chỉ gồm chữ số (VD: `"0909108890"`)
-- `email`: Email nhận tài liệu (VD: `"sohoavn@gmail.com"`)
+Cấu trúc file giữ nguyên 100% như bản v2 (`assets/css/`, `assets/js/`, `assets/img/` và các file ở thư mục gốc), bổ sung thêm `assets/js/i18n.js` cho chế độ chuyển đổi Tiếng Việt / Tiếng Anh.
 
-## 2. Upload GitHub & Deploy Vercel
-1. Giải nén file ZIP và mở thư mục bên trong.
-2. Upload toàn bộ file (`index.html`, `config.js`, `vercel.json`, thư mục `assets/`...) vào thư mục gốc của repo GitHub.
-3. Vào Vercel → Add New Project → Import repo GitHub → bấm Deploy.
-4. Vào Settings → Domains trên Vercel để gắn tên miền `www.dichthuatsohoa.com`.
+## Thông tin liên hệ đã điền sẵn
+- **Số điện thoại hiển thị:** `0778.752.214`
+- **Số Zalo (mở khi nhấp vào số phone):** `0778752214` (`https://zalo.me/0778752214`)
+- **Email nhận hồ sơ:** `sohoavn@gmail.com` (`mailto:sohoavn@gmail.com`)
+
+Muốn đổi sau này chỉ cần mở `config.js` sửa 3 dòng đầu tiên và Commit.
+
+## Cách kéo thả đè hoàn toàn lên GitHub
+1. Giải nén file ZIP ra máy tính và mở thư mục bên trong.
+2. Chọn tất cả **12 mục** (11 file + 1 thư mục `assets`).
+3. Trên repo GitHub → **Add file → Upload files** → **kéo thả** trực tiếp cả 12 mục vào khung upload (không dùng nút *choose your files* vì trình duyệt không cho chọn thư mục) → bấm **Commit changes**.
+4. Chờ Vercel tự động deploy khoảng 15–30 giây rồi mở lại trang web (tải lại bằng Ctrl+Shift+R / Cmd+Shift+R nếu trình duyệt còn lưu cache cũ).
