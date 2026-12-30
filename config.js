@@ -8,11 +8,11 @@
  *   - Nhấp vào email         -> Mở ứng dụng gửi Email (mailto:...)
  */
 window.SITE_CONFIG = {
-  // 1. SỐ ĐIỆN THOẠI HIỂN THỊ TRÊN WEBSITE (ví dụ: "0909.108.890")
-  phoneDisplay: "0909.108.890",
+  // 1. SỐ ĐIỆN THOẠI HIỂN THỊ TRÊN WEBSITE (ví dụ: "0778752214")
+  phoneDisplay: "077.875.2214 ",
 
   // 2. SỐ ZALO (viết liền CHỈ GỒM CHỮ SỐ, không dấu chấm hay khoảng trắng)
-  zaloNumber: "0909108890",
+  zaloNumber: "0778752214",
 
   // 3. EMAIL NHẬN HỒ SƠ & BÁO GIÁ
   email: "sohoavn@gmail.com",
