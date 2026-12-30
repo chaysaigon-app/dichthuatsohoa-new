@@ -1,5 +1,5 @@
 /**
- * Từ điển song ngữ VI / EN — Dịch Thuật Số Hóa (Cập nhật v10)
+ * Từ điển song ngữ VI / EN — Dịch Thuật Số Hóa (Cập nhật v12)
  */
 window.SITE_I18N = {
   meta: {
@@ -115,7 +115,7 @@ window.SITE_I18N = {
   "home.stat4": "Chuẩn pháp lý",
   "home.svcEyebrow": "Dịch vụ trọng tâm",
   "home.svcTitle": "Bạn cần xử lý loại hồ sơ nào?",
-  "home.svcSub": "Sắp xếp trọn gói từ giấy tờ cá nhân, hồ sơ người nước ngoài đến doanh nghiệp & đầu tư nước ngoài — biên dịch chuyên ngành, hiệu đính 2 lớp, hợp lệ pháp lý 100%.",
+  "home.svcSub": "Đáp ứng trọn gói từ giấy tờ cá nhân, hồ sơ người nước ngoài đến doanh nghiệp & đầu tư nước ngoài — biên dịch chuyên ngành, hiệu đính 2 lớp, hợp lệ pháp lý 100%.",
   "home.c1Title": "Giấy tờ cá nhân & Hộ tịch",
   "home.c1Desc": "Giấy khai sinh, đăng ký kết hôn, lý lịch tư pháp, hộ chiếu, CCCD và các giấy tờ cá nhân khác.",
   "home.c2Title": "Hồ sơ Người nước ngoài",
@@ -182,7 +182,7 @@ window.SITE_I18N = {
   "home.f4Q": "Tài liệu nhiều trang hoặc khách doanh nghiệp có được chiết khấu và xuất hóa đơn VAT không?",
   "home.f4A": "Có. Hồ sơ số lượng lớn, văn phòng đại diện hoặc khách hàng doanh nghiệp thường xuyên đều có mức báo giá ưu đãi riêng. Công ty CP Công nghệ & Dịch thuật Số Hóa (MST: 1100791068) xuất hóa đơn VAT đầy đủ theo yêu cầu.",
   "svc.h1": "Dịch Vụ Dịch Thuật & Công Chứng Trọn Gói",
-  "svc.sub": "Sắp xếp mạch lạc thành 2 khối trọng tâm: Cá nhân & Xuất nhập cảnh (bao gồm Hồ sơ Người nước ngoài) và Doanh nghiệp, Văn phòng đại diện, Đầu tư nước ngoài — đảm bảo pháp lý 100%. Liên hệ Zalo hoặc Email để nhận báo giá cụ thể.",
+  "svc.sub": "Đáp ứng trọn gói nhu cầu dịch thuật công chứng cho khách hàng cá nhân, người nước ngoài tại Việt Nam và doanh nghiệp FDI — đảm bảo giá trị pháp lý 100%. Liên hệ Zalo hoặc Email để nhận báo giá cụ thể.",
   "svc.jumpAria": "Chuyển nhanh đến nhóm dịch vụ",
   "svc.j1": "1. Giấy tờ cá nhân",
   "svc.j2": "2. Hồ sơ Người nước ngoài",
@@ -191,8 +191,8 @@ window.SITE_I18N = {
   "svc.j5": "5. Doanh nghiệp, VPĐD & FDI",
   "svc.j6": "6. Chuyên ngành",
   "svc.j7": "7. Hợp pháp hóa & Apostille",
-  "svc.groupPersonal": "Nhóm I · Hồ Sơ Cá Nhân, Người Nước Ngoài & Xuất Nhập Cảnh",
-  "svc.groupBusiness": "Nhóm II · Doanh Nghiệp, Đầu Tư Nước Ngoài & Chuyên Sâu",
+  "svc.groupPersonal": "Dịch Vụ Cá Nhân, Người Nước Ngoài & Xuất Nhập Cảnh",
+  "svc.groupBusiness": "Dịch Vụ Doanh Nghiệp, Đầu Tư Nước Ngoài & Chuyên Sâu",
   "svc.1Title": "1. Dịch Thuật Công Chứng Giấy Tờ Cá Nhân & Hộ Tịch",
   "svc.1Desc": "Dịch thuật và công chứng tư pháp chuẩn xác các giấy tờ hộ tịch, tùy thân theo đúng quy định Luật Công chứng Việt Nam — đảm bảo giá trị pháp lý 100% tại mọi cơ quan nhà nước và Đại sứ quán.",
   "svc.1i1": "Giấy khai sinh, giấy đăng ký kết hôn, trích lục hộ tịch",
@@ -395,7 +395,7 @@ window.SITE_I18N = {
   "home.stat4": "Legally Valid",
   "home.svcEyebrow": "Core Services",
   "home.svcTitle": "What type of documents do you need?",
-  "home.svcSub": "Structured coverage from personal records and expat dossiers to corporate & foreign investment — specialist translators, 2-step proofreading, and 100% legal validity.",
+  "home.svcSub": "End-to-end support from personal records and expat dossiers to corporate & foreign investment files — specialist translators, 2-step proofreading, and 100% legal validity.",
   "home.c1Title": "Personal & Civil Records",
   "home.c1Desc": "Birth certificates, marriage certificates, criminal records, passports, ID cards, and personal documents.",
   "home.c2Title": "Expat Dossiers (Vietnam)",
@@ -462,7 +462,7 @@ window.SITE_I18N = {
   "home.f4Q": "Do you offer volume discounts and VAT invoices for companies?",
   "home.f4A": "Yes. High-volume dossiers, representative offices, and recurring corporate clients receive preferential pricing. Digitization Technology & Translation Corp. (Tax ID: 1100791068) issues official Vietnamese VAT invoices upon request.",
   "svc.h1": "Full-Suite Translation & Notarization Services",
-  "svc.sub": "Clearly structured across two core areas: Personal & Immigration (including Expat Dossiers) and Corporate, Representative Office & Foreign Investment — 100% legally valid. Contact Zalo or Email for an exact quote.",
+  "svc.sub": "Comprehensive notarized translation for individuals, foreign nationals in Vietnam, and FDI enterprises — 100% legally valid. Contact us via Zalo or Email for an exact quote.",
   "svc.jumpAria": "Jump to service category",
   "svc.j1": "1. Personal Records",
   "svc.j2": "2. Expat Dossiers",
@@ -471,8 +471,8 @@ window.SITE_I18N = {
   "svc.j5": "5. Corporate, Rep Office & FDI",
   "svc.j6": "6. Specialized",
   "svc.j7": "7. Legalization & Apostille",
-  "svc.groupPersonal": "Group I · Personal, Expat & Immigration Dossiers",
-  "svc.groupBusiness": "Group II · Corporate, Foreign Investment & Specialized",
+  "svc.groupPersonal": "Personal, Expat & Immigration Services",
+  "svc.groupBusiness": "Corporate, Foreign Investment & Specialized Services",
   "svc.1Title": "1. Notarized Translation of Personal & Civil Documents",
   "svc.1Desc": "Accurate translation and judicial notarization of personal and civil status records complying with Vietnam's Law on Notarization — 100% legally valid at all government agencies and Embassies.",
   "svc.1i1": "Birth certificates, marriage certificates, and civil status extracts",
