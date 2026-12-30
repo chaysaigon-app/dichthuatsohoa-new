@@ -3,8 +3,18 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/bang-gia",
+      "destination": "/lien-he",
+      "permanent": true
+    },
+    {
+      "source": "/bang-gia.html",
+      "destination": "/lien-he",
+      "permanent": true
+    },
+    {
       "source": "/pages/bang-gia.html",
-      "destination": "/bang-gia",
+      "destination": "/lien-he",
       "permanent": true
     },
     {

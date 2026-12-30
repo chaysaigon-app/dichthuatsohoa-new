@@ -1,16 +1,12 @@
-# Website Dịch Thuật Số Hóa — Bản Song Ngữ VI / EN (Đè hoàn toàn bản cũ)
+# Website Dịch Thuật Số Hóa — Bản Song Ngữ VI / EN (Tập trung liên hệ báo giá cụ thể)
 
-Cấu trúc file giữ nguyên 100% như bản v2 (`assets/css/`, `assets/js/`, `assets/img/` và các file ở thư mục gốc), bổ sung thêm `assets/js/i18n.js` cho chế độ chuyển đổi Tiếng Việt / Tiếng Anh.
+## Thay đổi chính
+- Gỡ hoàn toàn Bảng giá niêm yết và Công cụ tính giá trên toàn bộ website (cả Tiếng Việt và Tiếng Anh).
+- Thay thế bằng khối **Nhận báo giá cụ thể trong 5–15 phút** ngay đầu trang chủ và điều hướng toàn bộ nút hành động về **Zalo (`0778.752.214`)** và **Email (`sohoavn@gmail.com`)**.
+- File `bang-gia.html` được ghi đè thành trang chuyển hướng sạch sang `/lien-he` (kèm 301 redirect trong `vercel.json`) để khách vào link cũ không còn thấy bảng giá cũ.
+- Giữ nguyên cấu trúc 15 file (kéo thả đè trực tiếp lên GitHub) và nút chuyển đổi ngôn ngữ **VI | EN**.
 
-## Thông tin liên hệ đã điền sẵn
-- **Số điện thoại hiển thị:** `0778.752.214`
-- **Số Zalo (mở khi nhấp vào số phone):** `0778752214` (`https://zalo.me/0778752214`)
-- **Email nhận hồ sơ:** `sohoavn@gmail.com` (`mailto:sohoavn@gmail.com`)
-
-Muốn đổi sau này chỉ cần mở `config.js` sửa 3 dòng đầu tiên và Commit.
-
-## Cách kéo thả đè hoàn toàn lên GitHub
-1. Giải nén file ZIP ra máy tính và mở thư mục bên trong.
-2. Chọn tất cả **12 mục** (11 file + 1 thư mục `assets`).
-3. Trên repo GitHub → **Add file → Upload files** → **kéo thả** trực tiếp cả 12 mục vào khung upload (không dùng nút *choose your files* vì trình duyệt không cho chọn thư mục) → bấm **Commit changes**.
-4. Chờ Vercel tự động deploy khoảng 15–30 giây rồi mở lại trang web (tải lại bằng Ctrl+Shift+R / Cmd+Shift+R nếu trình duyệt còn lưu cache cũ).
+## Cách kéo thả đè lên GitHub
+1. Giải nén file ZIP và mở thư mục bên trong.
+2. Chọn tất cả 12 mục (11 file + thư mục `assets`) rồi **kéo thả** vào **Add file → Upload files** trên repo GitHub → bấm **Commit changes**.
+3. Chờ Vercel tự cập nhật khoảng 15–30 giây.

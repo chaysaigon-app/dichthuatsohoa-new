@@ -383,3 +383,97 @@ button, input, select { font-family: inherit; }
   body { padding-bottom: 66px; }
   .toast { bottom: 80px; right: 16px; left: 16px; text-align: center; }
 }
+
+/* ---------- QUOTE REQUEST CARD (HERO) ---------- */
+.quote-cta-card {
+  background: #fff;
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.quote-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #EFF6FF;
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.quote-cta-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.quote-cta-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.quote-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+}
+.quote-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.45;
+}
+.quote-checklist li::before {
+  content: '✓';
+  color: var(--success);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.quote-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quote-cta-btn {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 13px 16px;
+  text-align: left;
+}
+.quote-cta-btn .btn-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.88;
+  line-height: 1.25;
+}
+.quote-cta-btn .btn-main {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.quote-cta-foot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bg-muted);
+  font-size: 12px;
+  color: var(--text-light);
+  text-align: center;
+}
