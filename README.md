@@ -1,16 +1,13 @@
-# Website Dịch Thuật Số Hóa — Bản Song Ngữ VI / EN (Đè hoàn toàn bản cũ)
+# Website Dịch Thuật Số Hóa — Bản Song Ngữ VI / EN (Cập nhật Bảng giá 2027)
 
-Cấu trúc file giữ nguyên 100% như bản v2 (`assets/css/`, `assets/js/`, `assets/img/` và các file ở thư mục gốc), bổ sung thêm `assets/js/i18n.js` cho chế độ chuyển đổi Tiếng Việt / Tiếng Anh.
-
-## Thông tin liên hệ đã điền sẵn
-- **Số điện thoại hiển thị:** `0778.752.214`
-- **Số Zalo (mở khi nhấp vào số phone):** `0778752214` (`https://zalo.me/0778752214`)
-- **Email nhận hồ sơ:** `sohoavn@gmail.com` (`mailto:sohoavn@gmail.com`)
-
-Muốn đổi sau này chỉ cần mở `config.js` sửa 3 dòng đầu tiên và Commit.
+## Nội dung đã đồng bộ theo `Bao gia 2027.docx`
+- Bảng giá dịch thuật & phí công chứng theo đúng 7 nhóm ngôn ngữ (Anh–Việt 60.000–100.000đ/trang, công chứng 80.000đ/bộ; Nhật/Trung 120.000đ; Đức/Nga/Hàn/Pháp 140.000đ; Việt → nhóm lớn 180.000đ; Tây Ban Nha/Bồ Đào Nha 300.000đ; nhóm ngôn ngữ khác 350.000đ).
+- Gói dịch + công chứng hồ sơ Giấy phép lao động, Visa, Thẻ tạm trú (dưới 5 trang): **300.000đ/1 bộ**.
+- Phí Hợp pháp hóa lãnh sự (HPHLS), Chứng nhận Apostille: **300.000đ/1 dấu**.
+- Quy định đơn vị trang (~300 chữ / trang mẫu), thời gian hoàn thành (2–3 ngày làm việc / trong ngày theo yêu cầu) và điều khoản thanh toán (100% trước hoặc 30 ngày theo Hợp đồng nguyên tắc).
+- Đã cập nhật đồng bộ Công cụ ước tính chi phí, Trang chủ, Dịch vụ, Bảng giá, 23 Ngôn ngữ (bổ sung Hungary, Bungary, Latin) và cả 2 ngôn ngữ VI / EN.
 
 ## Cách kéo thả đè hoàn toàn lên GitHub
-1. Giải nén file ZIP ra máy tính và mở thư mục bên trong.
-2. Chọn tất cả **12 mục** (11 file + 1 thư mục `assets`).
-3. Trên repo GitHub → **Add file → Upload files** → **kéo thả** trực tiếp cả 12 mục vào khung upload (không dùng nút *choose your files* vì trình duyệt không cho chọn thư mục) → bấm **Commit changes**.
-4. Chờ Vercel tự động deploy khoảng 15–30 giây rồi mở lại trang web (tải lại bằng Ctrl+Shift+R / Cmd+Shift+R nếu trình duyệt còn lưu cache cũ).
+1. Giải nén file ZIP và mở thư mục bên trong.
+2. Bôi đen tất cả 12 mục (11 file + thư mục `assets`) rồi **kéo thả** vào trang **Add file → Upload files** của repo GitHub → bấm **Commit changes**.
+3. Chờ Vercel tự deploy lại trong 15–30 giây.
